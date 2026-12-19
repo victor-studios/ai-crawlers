@@ -1,0 +1,11 @@
+{
+  "url": "https://openai.com/adsbot.json",
+  "operator": "OpenAI",
+  "fetchedAt": "2026-12-19T22:39:24Z",
+  "sourceCreationTime": "2026-05-12T03:00:00.000000",
+  "ipv4": [
+    "130.131.229.128/25",
+    "20.168.90.128/25"
+  ],
+  "ipv6": []
+}

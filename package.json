@@ -1,0 +1,58 @@
+{
+  "name": "ai-crawlers",
+  "version": "0.1.0",
+  "description": "AI crawler and agent user agents with verification data: robots.txt tokens, purposes, official docs, published IP ranges and reverse DNS. Every entry cites the operator's own documentation.",
+  "license": "MIT",
+  "author": "Victor Studios (https://vstd.io)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/victor-studios/ai-crawlers.git"
+  },
+  "bugs": {
+    "url": "https://github.com/victor-studios/ai-crawlers/issues"
+  },
+  "homepage": "https://github.com/victor-studios/ai-crawlers#readme",
+  "keywords": [
+    "ai-crawlers",
+    "robots-txt",
+    "user-agent",
+    "gptbot",
+    "claudebot",
+    "llm",
+    "seo",
+    "bot-detection",
+    "crawler",
+    "verification"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./dns": {
+      "types": "./src/dns.d.ts",
+      "node": "./src/dns.js"
+    },
+    "./crawlers.json": "./data/crawlers.json",
+    "./crawlers.schema.json": "./data/crawlers.schema.json",
+    "./ip-ranges/*.json": "./data/ip-ranges/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "data",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build:data": "node scripts/build-data.js",
+    "update": "node scripts/update-ip-ranges.js"
+  }
+}

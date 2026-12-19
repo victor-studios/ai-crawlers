@@ -1,0 +1,1196 @@
+[
+  {
+    "id": "gptbot",
+    "name": "GPTBot",
+    "operator": "OpenAI",
+    "purposes": [
+      "training"
+    ],
+    "description": "Crawls content that may be used to train OpenAI's generative AI foundation models. Disallowing it signals that a site's content should not be used for training.",
+    "robotsTxt": {
+      "token": "GPTBot",
+      "respects": "yes"
+    },
+    "userAgent": {
+      "tokens": [
+        "GPTBot"
+      ],
+      "examples": [
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.4; +https://openai.com/gptbot"
+      ]
+    },
+    "docs": [
+      "https://developers.openai.com/api/docs/bots"
+    ],
+    "verification": {
+      "verified": true,
+      "ipRanges": [
+        {
+          "url": "https://openai.com/gptbot.json",
+          "snapshot": "openai-gptbot"
+        }
+      ],
+      "reverseDns": []
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "oai-searchbot",
+    "name": "OAI-SearchBot",
+    "operator": "OpenAI",
+    "purposes": [
+      "search"
+    ],
+    "description": "Surfaces websites in ChatGPT's search features. Sites that opt out are not shown in ChatGPT search answers, though they can still appear as navigational links.",
+    "robotsTxt": {
+      "token": "OAI-SearchBot",
+      "respects": "yes",
+      "note": "OpenAI says robots.txt changes can take about 24 hours to apply to search results."
+    },
+    "userAgent": {
+      "tokens": [
+        "OAI-SearchBot"
+      ],
+      "examples": [
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot",
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; robots.txt; +https://openai.com/searchbot"
+      ]
+    },
+    "docs": [
+      "https://developers.openai.com/api/docs/bots"
+    ],
+    "verification": {
+      "verified": true,
+      "ipRanges": [
+        {
+          "url": "https://openai.com/searchbot.json",
+          "snapshot": "openai-searchbot"
+        }
+      ],
+      "reverseDns": []
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "chatgpt-user",
+    "name": "ChatGPT-User",
+    "operator": "OpenAI",
+    "purposes": [
+      "user-fetch"
+    ],
+    "description": "Visits a page when a ChatGPT or Custom GPT user asks a question, and for GPT Actions. Not used for automatic crawling or to decide what appears in search.",
+    "robotsTxt": {
+      "token": "ChatGPT-User",
+      "respects": "may-ignore",
+      "note": "OpenAI: because these actions are initiated by a user, robots.txt rules may not apply."
+    },
+    "userAgent": {
+      "tokens": [
+        "ChatGPT-User"
+      ],
+      "examples": [
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot"
+      ]
+    },
+    "docs": [
+      "https://developers.openai.com/api/docs/bots"
+    ],
+    "verification": {
+      "verified": true,
+      "ipRanges": [
+        {
+          "url": "https://openai.com/chatgpt-user.json",
+          "snapshot": "openai-chatgpt-user"
+        }
+      ],
+      "reverseDns": []
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "oai-adsbot",
+    "name": "OAI-AdsBot",
+    "operator": "OpenAI",
+    "purposes": [
+      "ads"
+    ],
+    "description": "Visits landing pages submitted as ads on ChatGPT to check them against policy and judge relevance. Only visits submitted pages; OpenAI says the data is not used to train foundation models.",
+    "robotsTxt": {
+      "token": "OAI-AdsBot",
+      "respects": "not-documented"
+    },
+    "userAgent": {
+      "tokens": [
+        "OAI-AdsBot"
+      ],
+      "examples": [
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-AdsBot/1.0; +https://openai.com/adsbot"
+      ]
+    },
+    "docs": [
+      "https://developers.openai.com/api/docs/bots"
+    ],
+    "verification": {
+      "verified": true,
+      "ipRanges": [
+        {
+          "url": "https://openai.com/adsbot.json",
+          "snapshot": "openai-adsbot"
+        }
+      ],
+      "reverseDns": []
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "claudebot",
+    "name": "ClaudeBot",
+    "operator": "Anthropic",
+    "purposes": [
+      "training"
+    ],
+    "description": "Collects web content that could contribute to training Anthropic's models. Restricting it signals that a site's future content should be excluded from training datasets.",
+    "robotsTxt": {
+      "token": "ClaudeBot",
+      "respects": "yes",
+      "note": "Anthropic also supports the non-standard Crawl-delay extension, and says rules that name ClaudeBot take priority over the general AI-training preference signal it began honouring on 30 October 2026."
+    },
+    "userAgent": {
+      "tokens": [
+        "ClaudeBot"
+      ],
+      "examples": []
+    },
+    "docs": [
+      "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+    ],
+    "verification": {
+      "verified": true,
+      "ipRanges": [
+        {
+          "url": "https://claude.com/crawling/bots.json",
+          "snapshot": "anthropic-bots"
+        }
+      ],
+      "reverseDns": [],
+      "note": "Anthropic publishes one IP list for all three of its robots (ClaudeBot, Claude-User, Claude-SearchBot)."
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "claude-user",
+    "name": "Claude-User",
+    "operator": "Anthropic",
+    "purposes": [
+      "user-fetch"
+    ],
+    "description": "Fetches pages when a Claude user asks a question. Disabling it stops Claude retrieving the site's content in response to user queries.",
+    "robotsTxt": {
+      "token": "Claude-User",
+      "respects": "yes",
+      "note": "Anthropic says its bots honour robots.txt, and that disabling Claude-User prevents user-initiated retrieval."
+    },
+    "userAgent": {
+      "tokens": [
+        "Claude-User"
+      ],
+      "examples": []
+    },
+    "docs": [
+      "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+    ],
+    "verification": {
+      "verified": true,
+      "ipRanges": [
+        {
+          "url": "https://claude.com/crawling/bots.json",
+          "snapshot": "anthropic-bots"
+        }
+      ],
+      "reverseDns": [],
+      "note": "Shared IP list for all Anthropic robots."
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "claude-searchbot",
+    "name": "Claude-SearchBot",
+    "operator": "Anthropic",
+    "purposes": [
+      "search"
+    ],
+    "description": "Navigates the web to improve the quality of search results for Claude users.",
+    "robotsTxt": {
+      "token": "Claude-SearchBot",
+      "respects": "yes"
+    },
+    "userAgent": {
+      "tokens": [
+        "Claude-SearchBot"
+      ],
+      "examples": []
+    },
+    "docs": [
+      "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+    ],
+    "verification": {
+      "verified": true,
+      "ipRanges": [
+        {
+          "url": "https://claude.com/crawling/bots.json",
+          "snapshot": "anthropic-bots"
+        }
+      ],
+      "reverseDns": [],
+      "note": "Shared IP list for all Anthropic robots."
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "claude-agent",
+    "name": "Claude-Agent",
+    "operator": "Anthropic",
+    "purposes": [
+      "agent"
+    ],
+    "description": "A real browser hosted by Anthropic that a Claude agent drives to complete tasks at a user's direction. The browser's own user agent gets the Claude-Agent token added. Separate from Anthropic's robots.",
+    "robotsTxt": {
+      "token": null,
+      "respects": "not-documented",
+      "note": "Anthropic documents allowing or blocking this traffic by user agent and IP address, not through robots.txt."
+    },
+    "userAgent": {
+      "tokens": [
+        "Claude-Agent"
+      ],
+      "examples": [
+        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-Agent/1.0) Chrome/154.0.0.0 Safari/537.36"
+      ]
+    },
+    "docs": [
+      "https://support.claude.com/en/articles/18234133-how-do-anthropic-hosted-browsers-identify-themselves-when-they-browse-the-web-on-a-user-s-behalf"
+    ],
+    "verification": {
+      "verified": true,
+      "ipRanges": [
+        {
+          "url": "https://claude.com/.well-known/sail",
+          "snapshot": "anthropic-claude-agent-sail",
+          "format": "sail",
+          "service": "Claude-Agent"
+        }
+      ],
+      "reverseDns": [],
+      "note": "The list is published in the SAIL format (draft-kelley-webbotauth-sail-00), under the Claude-Agent service."
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "googlebot",
+    "name": "Googlebot",
+    "operator": "Google",
+    "purposes": [
+      "search"
+    ],
+    "description": "Google's main search crawler. Rules for Googlebot affect Google Search, including Discover and all Search features, and other products such as Google Images and Google News.",
+    "robotsTxt": {
+      "token": "Googlebot",
+      "respects": "yes",
+      "note": "Google's common crawlers always obey robots.txt when crawling automatically. Use the separate Google-Extended token for training and non-Search grounding."
+    },
+    "userAgent": {
+      "tokens": [
+        "Googlebot"
+      ],
+      "examples": [
+        "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/W.X.Y.Z Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Googlebot/2.1; +http://www.google.com/bot.html) Chrome/W.X.Y.Z Safari/537.36",
+        "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+        "Googlebot/2.1 (+http://www.google.com/bot.html)"
+      ]
+    },
+    "docs": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "verification": {
+      "verified": true,
+      "ipRanges": [
+        {
+          "url": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
+          "snapshot": "google-common-crawlers"
+        }
+      ],
+      "reverseDns": [
+        "googlebot.com"
+      ],
+      "note": "Reverse DNS matches crawl-***-***-***-***.googlebot.com or geo-crawl-***-***-***-***.geo.googlebot.com. Chrome/W.X.Y.Z in the examples is Google's placeholder for the current Chrome version."
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "google-extended",
+    "name": "Google-Extended",
+    "operator": "Google",
+    "purposes": [
+      "training"
+    ],
+    "description": "A standalone robots.txt product token, not a separate crawler. It controls whether content crawled by Google is used to train future Google foundation models and for grounding in Google generative AI products outside Search. It does not affect inclusion or ranking in Google Search.",
+    "robotsTxt": {
+      "token": "Google-Extended",
+      "respects": "yes",
+      "note": "Control token only: Googlebot, GoogleOther and other crawlers record the page's Google-Extended status. AI Overviews and AI Mode in Search are managed in Search Console instead. Google says it intends to support the shared training-preference signal (user-agent: __usage_ai-training) in early 2027."
+    },
+    "userAgent": {
+      "tokens": [],
+      "examples": [],
+      "sentInUserAgent": false
+    },
+    "docs": [
+      "https://developers.google.com/crawling/docs/google-extended",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+    ],
+    "verification": {
+      "verified": false,
+      "ipRanges": [],
+      "reverseDns": [],
+      "note": "Nothing to verify: this token never appears in a request. The requests come from Google's other crawlers, which are verified as Googlebot is."
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "googleother",
+    "name": "GoogleOther",
+    "operator": "Google",
+    "purposes": [
+      "other"
+    ],
+    "description": "Google's generic crawler for product teams, for example one-off crawls for internal research and development. Rules for it do not affect a specific product.",
+    "robotsTxt": {
+      "token": "GoogleOther",
+      "respects": "yes"
+    },
+    "userAgent": {
+      "tokens": [
+        "GoogleOther"
+      ],
+      "examples": [
+        "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/W.X.Y.Z Mobile Safari/537.36 (compatible; GoogleOther)",
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GoogleOther) Chrome/W.X.Y.Z Safari/537.36"
+      ]
+    },
+    "docs": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "verification": {
+      "verified": true,
+      "ipRanges": [
+        {
+          "url": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
+          "snapshot": "google-common-crawlers"
+        }
+      ],
+      "reverseDns": [
+        "googlebot.com"
+      ],
+      "note": "GoogleOther-Image and GoogleOther-Video are separate tokens and are not matched by this entry."
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "google-cloudvertexbot",
+    "name": "Google-CloudVertexBot",
+    "operator": "Google",
+    "purposes": [
+      "other"
+    ],
+    "description": "Crawls sites at the site owner's request to build Vertex AI Agents. Has no effect on Google Search or other products.",
+    "robotsTxt": {
+      "token": "Google-CloudVertexBot",
+      "respects": "yes"
+    },
+    "userAgent": {
+      "tokens": [
+        "Google-CloudVertexBot"
+      ],
+      "examples": []
+    },
+    "docs": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "verification": {
+      "verified": true,
+      "ipRanges": [
+        {
+          "url": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
+          "snapshot": "google-common-crawlers"
+        }
+      ],
+      "reverseDns": [
+        "googlebot.com"
+      ],
+      "note": "Google documents only a user-agent substring for this crawler, not a full string."
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "google-agent",
+    "name": "Google-Agent",
+    "operator": "Google",
+    "purposes": [
+      "agent"
+    ],
+    "description": "Used by agents hosted on Google infrastructure to navigate the web and perform actions at a user's request.",
+    "robotsTxt": {
+      "token": null,
+      "respects": "may-ignore",
+      "note": "Listed among Google's user-triggered fetchers, which generally ignore robots.txt because a user requested the fetch."
+    },
+    "userAgent": {
+      "tokens": [
+        "Google-Agent"
+      ],
+      "examples": [
+        "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/W.X.Y.Z Mobile Safari/537.36 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)",
+        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko; compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent) Chrome/W.X.Y.Z Safari/537.36"
+      ]
+    },
+    "docs": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "verification": {
+      "verified": true,
+      "ipRanges": [
+        {
+          "url": "https://developers.google.com/static/crawling/ipranges/user-triggered-agents.json",
+          "snapshot": "google-user-triggered-agents"
+        }
+      ],
+      "reverseDns": [
+        "google.com",
+        "gae.googleusercontent.com"
+      ],
+      "webBotAuth": {
+        "signatureAgent": "https://agent.bot.goog",
+        "status": "experimental"
+      },
+      "note": "Google says Google-Agent uses the ranges in user-triggered-agents.json. The reverse DNS suffixes are the ones Google gives for user-triggered fetchers in general (google-proxy-***-***-***-***.google.com or ***-***-***-***.gae.googleusercontent.com). Google is experimenting with Web Bot Auth using the https://agent.bot.goog identity."
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "google-gemininotebook",
+    "name": "Google-GeminiNotebook",
+    "operator": "Google",
+    "purposes": [
+      "user-fetch"
+    ],
+    "description": "Fetches individual URLs that Gemini Notebook users add as sources for their projects. Replaces the Google-NotebookLM agent, which Google says was supported until August 2026.",
+    "robotsTxt": {
+      "token": null,
+      "respects": "may-ignore",
+      "note": "User-triggered fetchers generally ignore robots.txt because a user requested the fetch."
+    },
+    "userAgent": {
+      "tokens": [
+        "Google-GeminiNotebook",
+        "Google-NotebookLM"
+      ],
+      "examples": [
+        "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Mobile Safari/537.36 (compatible; Google-GeminiNotebook; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-gemininotebook)",
+        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36 (compatible; Google-GeminiNotebook; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-gemininotebook)"
+      ]
+    },
+    "docs": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "verification": {
+      "verified": true,
+      "ipRanges": [
+        {
+          "url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
+          "snapshot": "google-user-triggered-fetchers-google"
+        },
+        {
+          "url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers.json",
+          "snapshot": "google-user-triggered-fetchers"
+        }
+      ],
+      "reverseDns": [
+        "google.com",
+        "gae.googleusercontent.com"
+      ],
+      "note": "Google publishes the user-triggered fetcher ranges in shared files and does not say which file each fetcher uses, so both fetcher files are listed. Google-NotebookLM is the former token."
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "perplexitybot",
+    "name": "PerplexityBot",
+    "operator": "Perplexity",
+    "purposes": [
+      "search"
+    ],
+    "description": "Surfaces and links websites in Perplexity search results. Perplexity says it is not used to crawl content for AI foundation models.",
+    "robotsTxt": {
+      "token": "PerplexityBot",
+      "respects": "yes"
+    },
+    "userAgent": {
+      "tokens": [
+        "PerplexityBot"
+      ],
+      "examples": [
+        "Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)"
+      ]
+    },
+    "docs": [
+      "https://docs.perplexity.ai/docs/resources/perplexity-crawlers"
+    ],
+    "verification": {
+      "verified": true,
+      "ipRanges": [
+        {
+          "url": "https://www.perplexity.ai/perplexitybot.json",
+          "snapshot": "perplexity-perplexitybot"
+        }
+      ],
+      "reverseDns": []
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "perplexity-user",
+    "name": "Perplexity-User",
+    "operator": "Perplexity",
+    "purposes": [
+      "user-fetch"
+    ],
+    "description": "Visits a page when a Perplexity user asks a question, to answer it and link the page. Not used for crawling or to collect training content.",
+    "robotsTxt": {
+      "token": "Perplexity-User",
+      "respects": "may-ignore",
+      "note": "Perplexity: since a user requested the fetch, this fetcher generally ignores robots.txt rules."
+    },
+    "userAgent": {
+      "tokens": [
+        "Perplexity-User"
+      ],
+      "examples": [
+        "Mozilla/5.0 (compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)"
+      ]
+    },
+    "docs": [
+      "https://docs.perplexity.ai/docs/resources/perplexity-crawlers"
+    ],
+    "verification": {
+      "verified": true,
+      "ipRanges": [
+        {
+          "url": "https://www.perplexity.ai/perplexity-user.json",
+          "snapshot": "perplexity-perplexity-user"
+        }
+      ],
+      "reverseDns": []
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "applebot",
+    "name": "Applebot",
+    "operator": "Apple",
+    "purposes": [
+      "search",
+      "training"
+    ],
+    "description": "Apple's web crawler for Spotlight, Siri and Safari search. Its data may also be used to train Apple foundation models unless the site disallows Applebot-Extended.",
+    "robotsTxt": {
+      "token": "Applebot",
+      "respects": "yes",
+      "note": "If robots.txt does not mention Applebot but mentions Googlebot, Applebot follows the Googlebot rules. Applebot does not follow Crawl-delay."
+    },
+    "userAgent": {
+      "tokens": [
+        "Applebot"
+      ],
+      "examples": [
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)",
+        "Mozilla/5.0 (iPhone; CPU iPhone OS 17_4_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4.1 Mobile/15E148 Safari/604.1 (Applebot/0.1; +http://www.apple.com/go/applebot)"
+      ]
+    },
+    "docs": [
+      "https://support.apple.com/en-us/119829"
+    ],
+    "verification": {
+      "verified": true,
+      "ipRanges": [
+        {
+          "url": "https://search.developer.apple.com/applebot.json",
+          "snapshot": "apple-applebot"
+        }
+      ],
+      "reverseDns": [
+        "applebot.apple.com"
+      ]
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "applebot-extended",
+    "name": "Applebot-Extended",
+    "operator": "Apple",
+    "purposes": [
+      "training"
+    ],
+    "description": "A robots.txt control token. Disallowing it opts a site's content out of training Apple's generative foundation models; Applebot still crawls it for search.",
+    "robotsTxt": {
+      "token": "Applebot-Extended",
+      "respects": "yes",
+      "note": "Control token only."
+    },
+    "userAgent": {
+      "tokens": [],
+      "examples": [],
+      "sentInUserAgent": false
+    },
+    "docs": [
+      "https://support.apple.com/en-us/119829"
+    ],
+    "verification": {
+      "verified": false,
+      "ipRanges": [],
+      "reverseDns": [],
+      "note": "Nothing to verify: the token never appears in a request. The crawling is done by Applebot."
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "bingbot",
+    "name": "Bingbot",
+    "operator": "Microsoft",
+    "purposes": [
+      "search"
+    ],
+    "description": "Bing's standard crawler, which handles most of Bing's crawling. Bing's crawler page lists no separate AI crawler.",
+    "robotsTxt": {
+      "token": "bingbot",
+      "respects": "yes"
+    },
+    "userAgent": {
+      "tokens": [
+        "bingbot"
+      ],
+      "examples": [
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/W.X.Y.Z Safari/537.36",
+        "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)",
+        "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/W.X.Y.Z Mobile Safari/537.36  (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)"
+      ]
+    },
+    "docs": [
+      "https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0",
+      "https://www.bing.com/webmasters/help/how-to-verify-bingbot-3905dc26"
+    ],
+    "verification": {
+      "verified": true,
+      "ipRanges": [
+        {
+          "url": "https://www.bing.com/toolbox/bingbot.json",
+          "snapshot": "microsoft-bingbot"
+        }
+      ],
+      "reverseDns": [
+        "search.msn.com"
+      ],
+      "note": "Microsoft recommends refreshing the IP list daily. BingPreview uses the same bingbot user-agent strings, so it matches this entry."
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "meta-externalagent",
+    "name": "Meta-ExternalAgent",
+    "operator": "Meta",
+    "purposes": [
+      "training",
+      "other"
+    ],
+    "description": "Crawls the web for uses such as training foundation AI models or improving products by indexing content directly.",
+    "robotsTxt": {
+      "token": "meta-externalagent",
+      "respects": "yes",
+      "note": "Meta says crawlers may cache robots.txt for up to 24 hours."
+    },
+    "userAgent": {
+      "tokens": [
+        "meta-externalagent"
+      ],
+      "examples": [
+        "meta-externalagent/1.1 (+/documentation/sharing/webmasters/web-crawlers)",
+        "meta-externalagent/1.1"
+      ]
+    },
+    "docs": [
+      "https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers"
+    ],
+    "verification": {
+      "verified": false,
+      "ipRanges": [],
+      "reverseDns": [],
+      "note": "Meta's crawler page publishes no IP list or reverse DNS hostname for its crawlers."
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "meta-webindexer",
+    "name": "Meta-WebIndexer",
+    "operator": "Meta",
+    "purposes": [
+      "search"
+    ],
+    "description": "Navigates the web to improve AI search result quality, so Meta's AI products can cite and link to content.",
+    "robotsTxt": {
+      "token": "meta-webindexer",
+      "respects": "yes"
+    },
+    "userAgent": {
+      "tokens": [
+        "meta-webindexer"
+      ],
+      "examples": [
+        "meta-webindexer/1.1 (+/documentation/sharing/webmasters/web-crawlers)",
+        "meta-webindexer/1.1"
+      ]
+    },
+    "docs": [
+      "https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers"
+    ],
+    "verification": {
+      "verified": false,
+      "ipRanges": [],
+      "reverseDns": [],
+      "note": "Meta's crawler page publishes no IP list or reverse DNS hostname for its crawlers."
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "meta-externalfetcher",
+    "name": "Meta-ExternalFetcher",
+    "operator": "Meta",
+    "purposes": [
+      "user-fetch",
+      "agent"
+    ],
+    "description": "Fetches individual links at a user's request and supports product functions such as agentic AI that navigates websites to complete tasks for users.",
+    "robotsTxt": {
+      "token": "meta-externalfetcher",
+      "respects": "may-ignore",
+      "note": "Meta: because it performs fetches that were requested by the user, it may bypass robots.txt rules."
+    },
+    "userAgent": {
+      "tokens": [
+        "meta-externalfetcher"
+      ],
+      "examples": [
+        "meta-externalfetcher/1.1 (+/documentation/sharing/webmasters/web-crawlers)",
+        "meta-externalfetcher/1.1"
+      ]
+    },
+    "docs": [
+      "https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers"
+    ],
+    "verification": {
+      "verified": false,
+      "ipRanges": [],
+      "reverseDns": [],
+      "note": "Meta's crawler page publishes no IP list or reverse DNS hostname for its crawlers."
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "meta-externalads",
+    "name": "Meta-ExternalAds",
+    "operator": "Meta",
+    "purposes": [
+      "ads"
+    ],
+    "description": "Crawls the web for uses such as improving advertising and other business-related products and services.",
+    "robotsTxt": {
+      "token": "meta-externalads",
+      "respects": "yes"
+    },
+    "userAgent": {
+      "tokens": [
+        "meta-externalads"
+      ],
+      "examples": [
+        "meta-externalads/1.1 (+/documentation/sharing/webmasters/web-crawlers)",
+        "meta-externalads/1.1"
+      ]
+    },
+    "docs": [
+      "https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers"
+    ],
+    "verification": {
+      "verified": false,
+      "ipRanges": [],
+      "reverseDns": [],
+      "note": "Meta's crawler page publishes no IP list or reverse DNS hostname for its crawlers."
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "amazonbot",
+    "name": "Amazonbot",
+    "operator": "Amazon",
+    "purposes": [
+      "training",
+      "other"
+    ],
+    "description": "Used to improve Amazon's products and services; Amazon says the data may be used to train Amazon AI models.",
+    "robotsTxt": {
+      "token": "Amazonbot",
+      "respects": "yes",
+      "note": "Amazon follows RFC 9309, uses a cached robots.txt for up to 30 days, and honours noarchive (no model training), noindex and none meta tags. Crawl-delay is not supported."
+    },
+    "userAgent": {
+      "tokens": [
+        "Amazonbot"
+      ],
+      "examples": [
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Amazonbot/0.1) Chrome/W.X.Y.Z Safari/537.36"
+      ]
+    },
+    "docs": [
+      "https://developer.amazon.com/docs/amazonbot/amazonbot"
+    ],
+    "verification": {
+      "verified": true,
+      "ipRanges": [
+        {
+          "url": "https://amzndevresources.com/amazonbot/amazonbot-ip-addresses.json",
+          "snapshot": "amazon-amazonbot"
+        }
+      ],
+      "reverseDns": []
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "amzn-searchbot",
+    "name": "Amzn-SearchBot",
+    "operator": "Amazon",
+    "purposes": [
+      "search"
+    ],
+    "description": "Improves search experiences in Amazon products and services such as Alexa.",
+    "robotsTxt": {
+      "token": "Amzn-SearchBot",
+      "respects": "yes",
+      "note": "If robots.txt does not mention Amzn-SearchBot but allows other search bots, it follows the rules given to other search bots."
+    },
+    "userAgent": {
+      "tokens": [
+        "Amzn-SearchBot"
+      ],
+      "examples": [
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Amzn-SearchBot/0.1) Chrome/W.X.Y.Z Safari/537.36"
+      ]
+    },
+    "docs": [
+      "https://developer.amazon.com/docs/amazonbot/amazonbot"
+    ],
+    "verification": {
+      "verified": true,
+      "ipRanges": [
+        {
+          "url": "https://amzndevresources.com/amazonbot/searchbot-ip-addresses.json",
+          "snapshot": "amazon-amzn-searchbot"
+        }
+      ],
+      "reverseDns": []
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "amzn-user",
+    "name": "Amzn-User",
+    "operator": "Amazon",
+    "purposes": [
+      "user-fetch"
+    ],
+    "description": "Supports user actions such as answering Alexa questions that need up-to-date information from the web.",
+    "robotsTxt": {
+      "token": "Amzn-User",
+      "respects": "may-ignore",
+      "note": "Amazon: because its actions can be initiated by a user, it may not follow all robots.txt directives."
+    },
+    "userAgent": {
+      "tokens": [
+        "Amzn-User"
+      ],
+      "examples": [
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Amzn-User/0.1) Chrome/W.X.Y.Z Safari/537.36"
+      ]
+    },
+    "docs": [
+      "https://developer.amazon.com/docs/amazonbot/amazonbot"
+    ],
+    "verification": {
+      "verified": true,
+      "ipRanges": [
+        {
+          "url": "https://amzndevresources.com/amazonbot/amznuser-ip-addresses.json",
+          "snapshot": "amazon-amzn-user"
+        }
+      ],
+      "reverseDns": []
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "ccbot",
+    "name": "CCBot",
+    "operator": "Common Crawl",
+    "purposes": [
+      "dataset"
+    ],
+    "description": "Builds Common Crawl's open repository of web crawl data, which anyone can access and analyse.",
+    "robotsTxt": {
+      "token": "CCBot",
+      "respects": "yes"
+    },
+    "userAgent": {
+      "tokens": [
+        "CCBot"
+      ],
+      "examples": [
+        "CCBot/2.0 (https://commoncrawl.org/faq/)"
+      ]
+    },
+    "docs": [
+      "https://commoncrawl.org/ccbot"
+    ],
+    "verification": {
+      "verified": true,
+      "ipRanges": [
+        {
+          "url": "https://index.commoncrawl.org/ccbot.json",
+          "snapshot": "commoncrawl-ccbot"
+        }
+      ],
+      "reverseDns": [
+        "crawl.commoncrawl.org"
+      ],
+      "note": "Reverse DNS is available for IPv4 only. Common Crawl warns that other crawlers falsely identify themselves as CCBot."
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "mistralai-user",
+    "name": "MistralAI-User",
+    "operator": "Mistral AI",
+    "purposes": [
+      "user-fetch"
+    ],
+    "description": "Visits a page when a user asks Mistral's Vibe assistant a question, and links the source. Not used for automatic crawling or for training.",
+    "robotsTxt": {
+      "token": "MistralAI-User",
+      "respects": "yes",
+      "note": "Mistral says this token governs which sites user requests can be made to."
+    },
+    "userAgent": {
+      "tokens": [
+        "MistralAI-User"
+      ],
+      "examples": [
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; MistralAI-User/1.0; +https://docs.mistral.ai/robots)"
+      ]
+    },
+    "docs": [
+      "https://docs.mistral.ai/robots"
+    ],
+    "verification": {
+      "verified": true,
+      "ipRanges": [
+        {
+          "url": "https://mistral.ai/mistralai-user-ips.json",
+          "snapshot": "mistral-mistralai-user"
+        }
+      ],
+      "reverseDns": []
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "mistralai-index",
+    "name": "MistralAI-Index",
+    "operator": "Mistral AI",
+    "purposes": [
+      "search"
+    ],
+    "description": "Crawls the web to index content for Mistral search, which helps answer questions in Vibe. Mistral says this content is not used for training.",
+    "robotsTxt": {
+      "token": "MistralAI-Index",
+      "respects": "yes"
+    },
+    "userAgent": {
+      "tokens": [
+        "MistralAI-Index"
+      ],
+      "examples": [
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; MistralAI-Index/1.0; +https://docs.mistral.ai/robots)"
+      ]
+    },
+    "docs": [
+      "https://docs.mistral.ai/robots"
+    ],
+    "verification": {
+      "verified": true,
+      "ipRanges": [
+        {
+          "url": "https://mistral.ai/mistralai-index-ips.json",
+          "snapshot": "mistral-mistralai-index"
+        }
+      ],
+      "reverseDns": []
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "mistralai-training",
+    "name": "MistralAI-Training",
+    "operator": "Mistral AI",
+    "purposes": [
+      "training"
+    ],
+    "description": "Crawls web content to build datasets for training Mistral's generative AI models. Not used for search or live answers.",
+    "robotsTxt": {
+      "token": "MistralAI-Training",
+      "respects": "yes"
+    },
+    "userAgent": {
+      "tokens": [
+        "MistralAI-Training"
+      ],
+      "examples": [
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; MistralAI-Training/1.0; +https://docs.mistral.ai/robots)"
+      ]
+    },
+    "docs": [
+      "https://docs.mistral.ai/robots"
+    ],
+    "verification": {
+      "verified": false,
+      "ipRanges": [],
+      "reverseDns": [],
+      "note": "Mistral publishes IP lists for MistralAI-User and MistralAI-Index but not for MistralAI-Training."
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "duckassistbot",
+    "name": "DuckAssistBot",
+    "operator": "DuckDuckGo",
+    "purposes": [
+      "search"
+    ],
+    "description": "Crawls pages in real time for DuckDuckGo's AI-assisted answers, which cite their sources. DuckDuckGo says the data is not used to train AI models.",
+    "robotsTxt": {
+      "token": "DuckAssistBot",
+      "respects": "yes",
+      "note": "DuckDuckGo says a robots.txt change takes effect after 72 hours."
+    },
+    "userAgent": {
+      "tokens": [
+        "DuckAssistBot"
+      ],
+      "examples": [
+        "DuckAssistBot/1.2; (+http://duckduckgo.com/duckassistbot.html)"
+      ]
+    },
+    "docs": [
+      "https://duckduckgo.com/duckduckgo-help-pages/results/duckassistbot"
+    ],
+    "verification": {
+      "verified": true,
+      "ipRanges": [
+        {
+          "url": "https://duckduckgo.com/duckassistbot.json",
+          "snapshot": "duckduckgo-duckassistbot"
+        }
+      ],
+      "reverseDns": []
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "duckduckbot",
+    "name": "DuckDuckBot",
+    "operator": "DuckDuckGo",
+    "purposes": [
+      "search"
+    ],
+    "description": "DuckDuckGo's web crawler for improving its search results.",
+    "robotsTxt": {
+      "token": "DuckDuckBot",
+      "respects": "yes"
+    },
+    "userAgent": {
+      "tokens": [
+        "DuckDuckBot"
+      ],
+      "examples": [
+        "DuckDuckBot/1.1; (+http://duckduckgo.com/duckduckbot.html)"
+      ]
+    },
+    "docs": [
+      "https://duckduckgo.com/duckduckgo-help-pages/results/duckduckbot"
+    ],
+    "verification": {
+      "verified": true,
+      "ipRanges": [
+        {
+          "url": "https://duckduckgo.com/duckduckbot.json",
+          "snapshot": "duckduckgo-duckduckbot"
+        }
+      ],
+      "reverseDns": []
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "ai2bot",
+    "name": "AI2Bot",
+    "operator": "Allen Institute for AI",
+    "purposes": [
+      "training"
+    ],
+    "description": "Explores certain domains to find web content used to train Ai2's open language models.",
+    "robotsTxt": {
+      "token": "AI2Bot",
+      "respects": "not-documented",
+      "note": "Ai2 says the user agent can be used to filter or reject its traffic, but its page does not mention robots.txt."
+    },
+    "userAgent": {
+      "tokens": [
+        "AI2Bot"
+      ],
+      "examples": [
+        "Mozilla/5.0 (compatible) AI2Bot (+https://www.allenai.org/crawler)"
+      ]
+    },
+    "docs": [
+      "https://allenai.org/crawler"
+    ],
+    "verification": {
+      "verified": false,
+      "ipRanges": [],
+      "reverseDns": [],
+      "note": "Ai2 publishes no IP list or reverse DNS hostname."
+    },
+    "lastChecked": "2026-12-20"
+  }
+]

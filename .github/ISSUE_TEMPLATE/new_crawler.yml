@@ -1,0 +1,25 @@
+name: Add or correct a crawler
+description: A crawler is missing, or an entry no longer matches its operator's documentation
+labels: [data]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Crawler name and operator
+      placeholder: ExampleBot (Example Inc.)
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official documentation URL
+      description: The operator's own page. Entries are only added from official sources.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What should change
+      description: User-agent string, robots.txt token, purpose, IP list URL or reverse DNS hostname, as the operator's page states them.
+    validations:
+      required: true

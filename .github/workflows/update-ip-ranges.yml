@@ -1,0 +1,72 @@
+name: Update IP ranges
+
+# Every Monday, fetch the operators' official IP lists again. If any list changed,
+# run the tests and open (or update) a pull request for a maintainer to review.
+# Pull requests opened with GITHUB_TOKEN do not start other workflows, so the tests
+# run here before the pull request is opened.
+
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: update-ip-ranges
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push the update branch
+      pull-requests: write # open the pull request
+    env:
+      BRANCH: automation/update-ip-ranges
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Fetch the official IP lists
+        env:
+          UPDATE_SUMMARY: ${{ runner.temp }}/summary.md
+        run: |
+          node scripts/update-ip-ranges.js
+          cat "$UPDATE_SUMMARY" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Test
+        run: npm test
+
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUMMARY_FILE: ${{ runner.temp }}/summary.md
+        run: |
+          if [ -z "$(git status --porcelain -- data src)" ]; then
+            echo "No list changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add data src
+          git commit -m "Update IP range snapshots"
+          git push --force origin "$BRANCH"
+          {
+            echo "Automated weekly refresh of \`data/ip-ranges/\` from each operator's official IP list."
+            echo
+            cat "$SUMMARY_FILE"
+            echo
+            echo "The tests passed in the workflow run that opened this pull request. Before merging, check that any large change matches the operator's documentation."
+          } > "$RUNNER_TEMP/body.md"
+          if gh pr view "$BRANCH" --json state --jq .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit "$BRANCH" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --head "$BRANCH" --base main --title "Update IP range snapshots" --body-file "$RUNNER_TEMP/body.md"
+          fi
