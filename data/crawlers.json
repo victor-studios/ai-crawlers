@@ -459,6 +459,7 @@
     },
     "docs": [
       "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/allow-google-agent",
       "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
     ],
     "verification": {
@@ -470,14 +471,13 @@
         }
       ],
       "reverseDns": [
-        "google.com",
-        "gae.googleusercontent.com"
+        "google.com"
       ],
       "webBotAuth": {
         "signatureAgent": "https://agent.bot.goog",
         "status": "experimental"
       },
-      "note": "Google says Google-Agent uses the ranges in user-triggered-agents.json. The reverse DNS suffixes are the ones Google gives for user-triggered fetchers in general (google-proxy-***-***-***-***.google.com or ***-***-***-***.gae.googleusercontent.com). Google is experimenting with Web Bot Auth using the https://agent.bot.goog identity."
+      "note": "Google says Google-Agent requests come from user-triggered-agents.json. Those addresses resolve to google-proxy-***-***-***-***.google.com hostnames; gae.googleusercontent.com hostnames belong to sites that customers run on Google Cloud and do not verify Google-Agent. Google is experimenting with Web Bot Auth using the https://agent.bot.goog identity (Signature-Agent: g=\"https://agent.bot.goog\")."
     },
     "lastChecked": "2026-12-20"
   },
@@ -514,17 +514,95 @@
         {
           "url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
           "snapshot": "google-user-triggered-fetchers-google"
-        },
-        {
-          "url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers.json",
-          "snapshot": "google-user-triggered-fetchers"
         }
       ],
       "reverseDns": [
-        "google.com",
-        "gae.googleusercontent.com"
+        "google.com"
       ],
-      "note": "Google publishes the user-triggered fetcher ranges in shared files and does not say which file each fetcher uses, so both fetcher files are listed. Google-NotebookLM is the former token."
+      "note": "Google says fetchers it controls come from user-triggered-fetchers-google.json and resolve to google-proxy-***-***-***-***.google.com hostnames. The other list, user-triggered-fetchers.json (gae.googleusercontent.com), is for fetches made by sites that customers run on Google Cloud, so it does not verify this fetcher. Google-NotebookLM is the former token."
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "google-pinpoint",
+    "name": "Google-Pinpoint",
+    "operator": "Google",
+    "purposes": [
+      "user-fetch"
+    ],
+    "description": "Fetches individual URLs that Pinpoint users add as sources to their personal document collections.",
+    "robotsTxt": {
+      "token": null,
+      "respects": "may-ignore",
+      "note": "User-triggered fetchers generally ignore robots.txt because a user requested the fetch."
+    },
+    "userAgent": {
+      "tokens": [
+        "Google-Pinpoint"
+      ],
+      "examples": [
+        "Google-Pinpoint"
+      ]
+    },
+    "docs": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "verification": {
+      "verified": true,
+      "ipRanges": [
+        {
+          "url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
+          "snapshot": "google-user-triggered-fetchers-google"
+        }
+      ],
+      "reverseDns": [
+        "google.com"
+      ],
+      "note": "Google says fetchers it controls come from user-triggered-fetchers-google.json and resolve to google-proxy-***-***-***-***.google.com hostnames. The other list, user-triggered-fetchers.json (gae.googleusercontent.com), is for fetches made by sites that customers run on Google Cloud, so it does not verify this fetcher. Google gives the user agent as the bare token Google-Pinpoint."
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "google-read-aloud",
+    "name": "Google-Read-Aloud",
+    "operator": "Google",
+    "purposes": [
+      "user-fetch"
+    ],
+    "description": "Fetches and reads out a web page with text-to-speech when a user asks, for Google Go, Read Aloud in the Google app and other Google text-to-speech services. Not a crawler: it does not follow links.",
+    "robotsTxt": {
+      "token": null,
+      "respects": "may-ignore",
+      "note": "Google: because it is started by a user, you can't opt out with robots.txt. Use <meta name=\"google\" content=\"nopagereadaloud\"> instead."
+    },
+    "userAgent": {
+      "tokens": [
+        "Google-Read-Aloud",
+        "google-speakr"
+      ],
+      "examples": [
+        "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Mobile Safari/537.36 (compatible; Google-Read-Aloud; +https://support.google.com/webmasters/answer/1061943)",
+        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36 (compatible; Google-Read-Aloud; +https://support.google.com/webmasters/answer/1061943)"
+      ]
+    },
+    "docs": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/read-aloud-user-agent",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "verification": {
+      "verified": true,
+      "ipRanges": [
+        {
+          "url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
+          "snapshot": "google-user-triggered-fetchers-google"
+        }
+      ],
+      "reverseDns": [
+        "google.com"
+      ],
+      "note": "Google says fetchers it controls come from user-triggered-fetchers-google.json and resolve to google-proxy-***-***-***-***.google.com hostnames. The other list, user-triggered-fetchers.json (gae.googleusercontent.com), is for fetches made by sites that customers run on Google Cloud, so it does not verify this fetcher. google-speakr is the former, deprecated token."
     },
     "lastChecked": "2026-12-20"
   },
@@ -874,7 +952,8 @@
           "snapshot": "amazon-amazonbot"
         }
       ],
-      "reverseDns": []
+      "reverseDns": [],
+      "note": "Amazon's page publishes IP lists for its three agents but no reverse DNS hostname."
     },
     "lastChecked": "2026-12-20"
   },
@@ -910,7 +989,8 @@
           "snapshot": "amazon-amzn-searchbot"
         }
       ],
-      "reverseDns": []
+      "reverseDns": [],
+      "note": "Amazon's page publishes IP lists for its three agents but no reverse DNS hostname."
     },
     "lastChecked": "2026-12-20"
   },
@@ -946,7 +1026,8 @@
           "snapshot": "amazon-amzn-user"
         }
       ],
-      "reverseDns": []
+      "reverseDns": [],
+      "note": "Amazon's page publishes IP lists for its three agents but no reverse DNS hostname."
     },
     "lastChecked": "2026-12-20"
   },
@@ -1190,6 +1271,134 @@
       "ipRanges": [],
       "reverseDns": [],
       "note": "Ai2 publishes no IP list or reverse DNS hostname."
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "youbot",
+    "name": "YouBot",
+    "operator": "You.com",
+    "purposes": [
+      "search"
+    ],
+    "description": "Discovers and indexes web pages for the You.com search engine.",
+    "robotsTxt": {
+      "token": "YouBot",
+      "respects": "yes",
+      "note": "You.com says YouBot honours Crawl-delay and caches robots.txt for 30 minutes."
+    },
+    "userAgent": {
+      "tokens": [
+        "YouBot"
+      ],
+      "examples": [
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; YouBot/1.0; +https://docs.you.com/youbot; env:prod) Chrome/X.X.X.X Safari/537.36"
+      ]
+    },
+    "docs": [
+      "https://docs.you.com/youbot"
+    ],
+    "verification": {
+      "verified": true,
+      "ipRanges": [],
+      "reverseDns": [
+        "search.you.com"
+      ],
+      "note": "Reverse DNS names have the form youbot-{octets-with-hyphens}.search.you.com. You.com also states that YouBot requests come from 68.67.112.0/24 (published on the page, not as a file, so there is no snapshot) and signs requests with Web Bot Auth, with keys at https://you.com/.well-known/http-message-signatures-directory. Chrome/X.X.X.X is You.com's placeholder for the Chrome version."
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "kagibot",
+    "name": "Kagibot",
+    "operator": "Kagi",
+    "purposes": [
+      "search"
+    ],
+    "description": "The web crawler for the Kagi search engine.",
+    "robotsTxt": {
+      "token": "Kagibot",
+      "respects": "yes",
+      "note": "If robots.txt has no rule for Kagibot but has one for Googlebot, Kagibot follows the Googlebot rules."
+    },
+    "userAgent": {
+      "tokens": [
+        "Kagibot"
+      ],
+      "examples": [
+        "Mozilla/5.0 (compatible; Kagibot/1.0; +https://kagi.com/bot)"
+      ]
+    },
+    "docs": [
+      "https://kagi.com/bot"
+    ],
+    "verification": {
+      "verified": true,
+      "ipRanges": [],
+      "reverseDns": [
+        "kagibot.org"
+      ],
+      "note": "Kagi lists four addresses on the page, not as a file, so there is no snapshot: 216.18.205.234 (amd.kagibot.org), 35.212.27.76 (donna.kagibot.org), 104.254.65.50 (knet.kagibot.org) and 209.151.156.194 (ogi.kagibot.org)."
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "diffbot",
+    "name": "Diffbot",
+    "operator": "Diffbot",
+    "purposes": [
+      "search"
+    ],
+    "description": "Crawls the web proactively so sites can be found and cited from the Diffbot Knowledge Graph and Diffbot's web search services. Diffbot says it is not used for AI training.",
+    "robotsTxt": {
+      "token": "Diffbot",
+      "respects": "yes",
+      "note": "Diffbot says its crawls follow robots.txt, including Crawl-delay, by default, but the rules can be overridden when there is a partnership or agreement with the crawled site."
+    },
+    "userAgent": {
+      "tokens": [
+        "Diffbot"
+      ],
+      "examples": []
+    },
+    "docs": [
+      "https://www.diffbot.com/docs/crawl/faq/robots-txt"
+    ],
+    "verification": {
+      "verified": false,
+      "ipRanges": [],
+      "reverseDns": [],
+      "note": "Diffbot publishes no IP list or reverse DNS hostname, and gives the user-agent token without a full string. Crawls that Diffbot customers run with Crawlbot or Extract are meant to use the customer's own user agent."
+    },
+    "lastChecked": "2026-12-20"
+  },
+  {
+    "id": "diffbot-user",
+    "name": "Diffbot-User",
+    "operator": "Diffbot",
+    "purposes": [
+      "user-fetch"
+    ],
+    "description": "Fetches a URL on behalf of a person using Diffbot software, in response to their input.",
+    "robotsTxt": {
+      "token": "Diffbot-User",
+      "respects": "not-documented",
+      "note": "Diffbot lists Diffbot-User as a robots.txt user agent but does not say separately whether user-requested fetches follow robots.txt."
+    },
+    "userAgent": {
+      "tokens": [
+        "Diffbot-User"
+      ],
+      "examples": []
+    },
+    "docs": [
+      "https://www.diffbot.com/docs/crawl/faq/robots-txt"
+    ],
+    "verification": {
+      "verified": false,
+      "ipRanges": [],
+      "reverseDns": [],
+      "note": "Diffbot publishes no IP list or reverse DNS hostname, and gives the user-agent token without a full string."
     },
     "lastChecked": "2026-12-20"
   }

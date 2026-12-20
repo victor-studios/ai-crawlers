@@ -4,6 +4,22 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Added
+
+- Google-Pinpoint and Google-Read-Aloud (former token `google-speakr`), Google user-triggered fetchers, verified with Google's `user-triggered-fetchers-google.json` list.
+- YouBot (You.com) and Kagibot (Kagi), verified by reverse DNS (`search.you.com`, `kagibot.org`). Both operators list their IP addresses on their pages rather than in a file; the addresses are in each entry's note.
+- Diffbot and Diffbot-User. Diffbot publishes no way to verify them, so they are `verified: false`.
+- A note on the Amazon entries that Amazon publishes no reverse DNS hostname.
+
+### Fixed
+
+- Google-Agent and Google-GeminiNotebook no longer accept `gae.googleusercontent.com` hostnames, and Google-GeminiNotebook no longer uses `user-triggered-fetchers.json`. Google's verification page says that fetchers Google controls come from `user-triggered-fetchers-google.json` and resolve to `google.com`, while `user-triggered-fetchers.json` (`gae.googleusercontent.com`) is used by sites that customers run on Google Cloud. Accepting those addresses let any Google Cloud app pass as a verified Google fetcher.
+- Google-Agent now also cites Google's "Allow Google-Agent traffic" page.
+
+### Removed
+
+- The `google-user-triggered-fetchers` IP snapshot (`ip-ranges/google-user-triggered-fetchers.json`), which no entry uses any more.
+
 ## [0.1.0] - 2026-12-20
 
 ### Added
