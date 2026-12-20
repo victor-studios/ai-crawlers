@@ -1,6 +1,8 @@
 # ai-crawlers
 
 [![CI](https://github.com/victor-studios/ai-crawlers/actions/workflows/ci.yml/badge.svg)](https://github.com/victor-studios/ai-crawlers/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/@victor-studios/ai-crawlers)](https://www.npmjs.com/package/@victor-studios/ai-crawlers)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/victor-studios/ai-crawlers/badge)](https://scorecard.dev/viewer/?uri=github.com/victor-studios/ai-crawlers)
 
 A dataset of AI crawlers, fetchers and agents, with the data you need to **verify** them: user-agent tokens, robots.txt tokens, what each one is for, whether it follows robots.txt, the official documentation, the operator's published IP ranges and reverse DNS hostnames.
@@ -165,6 +167,10 @@ The [schema](data/crawlers.schema.json) documents every field.
 ## Relationship to next-indexing-kit
 
 [next-indexing-kit](https://github.com/victor-studios/next-indexing-kit) groups crawler names for robots.txt and indexing rules. Every name it lists today is in this dataset (a test checks this), and it is planned to read its lists from here instead of keeping its own.
+
+## Related
+
+[next-indexing-kit](https://github.com/victor-studios/next-indexing-kit) (robots.txt and indexing rules for Next.js); [indexnow-action](https://github.com/victor-studios/indexnow-action) (submit the sitemap to IndexNow after each deploy).
 
 ## Contributing
 
