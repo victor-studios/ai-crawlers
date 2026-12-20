@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Only the latest released version of `ai-crawlers` receives security fixes.
+Only the latest released version of `@victor-studios/ai-crawlers` receives security fixes.
 
 ## Reporting a vulnerability
 

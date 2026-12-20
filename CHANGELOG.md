@@ -28,5 +28,5 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - Snapshots of 22 official IP lists in `data/ip-ranges/`, including Anthropic's SAIL list for Claude-Agent.
 - JSON Schema for `data/crawlers.json`.
 - `match`, `matchAll`, `verify`, `isVerifiedIp`, `hasIpRanges`, `isVerifiedHostname`, `byPurpose`, `robotsTokens`, `getCrawler` and `parseIp`, with types and no dependencies.
-- `ai-crawlers/dns`: `verifyDns` for reverse-then-forward DNS checks in Node.
+- `@victor-studios/ai-crawlers/dns`: `verifyDns` for reverse-then-forward DNS checks in Node.
 - Weekly workflow that refreshes the IP snapshots and opens a pull request.

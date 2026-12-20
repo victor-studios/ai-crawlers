@@ -10,7 +10,7 @@ Every entry cites the operator's own documentation. Nothing comes from third-par
 It ships with a small, dependency-free JavaScript helper:
 
 ```js
-import { match, isVerifiedIp } from "ai-crawlers";
+import { match, isVerifiedIp } from "@victor-studios/ai-crawlers";
 
 const crawler = match(request.headers.get("user-agent"));
 if (crawler) {
@@ -33,7 +33,7 @@ Anyone can send `User-Agent: GPTBot`. To tell a real AI crawler from a scraper u
 ## Install
 
 ```sh
-npm install ai-crawlers
+npm install @victor-studios/ai-crawlers
 ```
 
 Or use the data directly: [`data/crawlers.json`](data/crawlers.json), validated by [`data/crawlers.schema.json`](data/crawlers.schema.json), with IP snapshots in [`data/ip-ranges/`](data/ip-ranges/).
@@ -41,7 +41,7 @@ Or use the data directly: [`data/crawlers.json`](data/crawlers.json), validated 
 ## Usage
 
 ```js
-import { crawlers, match, matchAll, verify, isVerifiedIp, hasIpRanges, isVerifiedHostname, byPurpose, robotsTokens, getCrawler } from "ai-crawlers";
+import { crawlers, match, matchAll, verify, isVerifiedIp, hasIpRanges, isVerifiedHostname, byPurpose, robotsTokens, getCrawler } from "@victor-studios/ai-crawlers";
 
 // Who is this?
 match("Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)")?.id; // "perplexitybot"
@@ -62,12 +62,12 @@ for (const token of robotsTokens(byPurpose("training"))) {
 Reverse DNS verification in Node (reverse lookup, suffix check, then forward lookup back to the same IP):
 
 ```js
-import { verifyDns } from "ai-crawlers/dns";
+import { verifyDns } from "@victor-studios/ai-crawlers/dns";
 
 await verifyDns("googlebot", "66.249.66.1"); // { verified: true, hostname: "crawl-66-249-66-1.googlebot.com" }
 ```
 
-`ai-crawlers` runs anywhere JavaScript runs (Node 20+, browsers, edge runtimes such as Vercel and Cloudflare Workers). `ai-crawlers/dns` needs Node. Types are included.
+`@victor-studios/ai-crawlers` runs anywhere JavaScript runs (Node 20+, browsers, edge runtimes such as Vercel and Cloudflare Workers). `@victor-studios/ai-crawlers/dns` needs Node. Types are included.
 
 ### How matching works
 
