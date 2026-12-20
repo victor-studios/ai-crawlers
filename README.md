@@ -170,7 +170,7 @@ The [schema](data/crawlers.schema.json) documents every field.
 
 ## Related
 
-[next-indexing-kit](https://github.com/victor-studios/next-indexing-kit) (robots.txt and indexing rules for Next.js); [indexnow-action](https://github.com/victor-studios/indexnow-action) (submit the sitemap to IndexNow after each deploy).
+[verify-ai-bot](https://github.com/victor-studios/verify-ai-bot) (middleware for Express, Fastify, Hono, Next.js and fetch that uses this dataset to tell real AI crawlers from spoofed ones); [next-indexing-kit](https://github.com/victor-studios/next-indexing-kit) (robots.txt and indexing rules for Next.js); [indexnow-action](https://github.com/victor-studios/indexnow-action) (submit the sitemap to IndexNow after each deploy).
 
 ## Contributing
 
