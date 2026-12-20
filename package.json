@@ -1,5 +1,5 @@
 {
-  "name": "ai-crawlers",
+  "name": "@victor-studios/ai-crawlers",
   "version": "0.1.0",
   "description": "AI crawler and agent user agents with verification data: robots.txt tokens, purposes, official docs, published IP ranges and reverse DNS. Every entry cites the operator's own documentation.",
   "license": "MIT",
@@ -54,5 +54,8 @@
     "test": "node --test test/*.test.js",
     "build:data": "node scripts/build-data.js",
     "update": "node scripts/update-ip-ranges.js"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

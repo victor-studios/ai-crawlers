@@ -73,7 +73,7 @@ export function isVerifiedIp(crawler, ip) {
 /**
  * true when `hostname` (from a reverse DNS lookup) ends with one of the crawler's documented
  * suffixes. This is only half of the check: also resolve the hostname forward and confirm it
- * gives back the same IP. `ai-crawlers/dns` does both in Node.
+ * gives back the same IP. `@victor-studios/ai-crawlers/dns` does both in Node.
  */
 export function isVerifiedHostname(crawler, hostname) {
   const entry = resolve(crawler);

@@ -7,7 +7,7 @@ Releases are published to npm by [`.github/workflows/release.yml`](.github/workf
 These steps need a person; nothing in this repository can do them. npm only lets you configure a trusted publisher for a package that already exists, so the first version is published by hand.
 
 1. **Create the npm account** at <https://www.npmjs.com/signup> if there is none yet. Then turn on two-factor authentication with a passkey or security key: **Account → Two-Factor Authentication**. Use a passkey rather than an authenticator app where you can; it cannot be phished.
-2. **Check the name is still free:** `npm view ai-crawlers` should answer 404 Not Found (it did on 20 December 2026). This is an unscoped name, so anyone could take it until the first version is published; publish soon. If it has been taken, rename the package to `@victor-studios/ai-crawlers` in `package.json`, `README.md` and the trusted publisher settings.
+2. **Package name:** `@victor-studios/ai-crawlers` (npm refused the unscoped `ai-crawlers` on 20 December 2026 as too similar to `aicrawlers`).
 3. **Publish the first version from your own machine.** Use npm 11.5.1 or newer (`npm --version`).
 
    ```sh
@@ -29,7 +29,7 @@ These steps need a person; nothing in this repository can do them. npm only lets
    | Workflow filename | `release.yml` |
    | Environment name | leave empty |
 
-   Or from the command line with npm 11.15.0 or newer: `npm trust github ai-crawlers --repo victor-studios/ai-crawlers --file release.yml --allow-publish`.
+   Or from the command line with npm 11.15.0 or newer: `npm trust github @victor-studios/ai-crawlers --repo victor-studios/ai-crawlers --file release.yml --allow-publish`.
 
    A new trusted publisher has to complete a publish within 2 days or it expires, so do this step when you are ready to cut the next release.
 5. **After the first release from GitHub Actions has worked**, lock the package down: **Settings → Publishing access → Require two-factor authentication and disallow tokens**. Trusted publishing keeps working; long-lived tokens no longer can publish.
