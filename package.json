@@ -1,6 +1,6 @@
 {
   "name": "@victor-studios/ai-crawlers",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "AI crawler and agent user agents with verification data: robots.txt tokens, purposes, official docs, published IP ranges and reverse DNS. Every entry cites the operator's own documentation.",
   "license": "MIT",
   "author": "Victor Studios (https://vstd.io)",
